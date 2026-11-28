@@ -184,6 +184,8 @@ export function App({ translations }) {
   const [completed, setCompleted] = Y.useState(false);
   const [activeIndex, setActiveIndex] = Y.useState(-1);
   const [pageIndex, setPageIndex] = Y.useState(0);
+  // Program steps start at a different page each day, so the same first word or sentence does not come back every day.
+  const [startSeed, setStartSeed] = Y.useState(null);
   const [showInfo, setShowInfo] = Y.useState(false);
   const [showAbout, setShowAbout] = Y.useState(false);
   const [phase, setPhase] = Y.useState('idle');
@@ -232,6 +234,11 @@ export function App({ translations }) {
   const pageCount = Math.ceil(items.length / pageStep);
   const pageNumber = Math.floor(pageIndex / pageStep) + 1;
   const tokens = practiceTokens(items, category, pageIndex, itemCount);
+  Y.useEffect(() => {
+    if (startSeed == null || !items.length) return;
+    const pages = Math.max(1, Math.ceil(items.length / pageStep));
+    setPageIndex((startSeed % pages) * pageStep); setStartSeed(null);
+  }, [startSeed, items.length, pageStep]);
   const targets = isPractice && !isBreathing ? touchTargets(screen, category, tokens) : [];
   // A paused guide keeps its place, so the pad returns only after it ends or is reset.
   const showPad = targets.length > 0 && !usePictures && !playing && !completed && elapsedRef.current === 0;
@@ -332,6 +339,7 @@ export function App({ translations }) {
     } else {
       setScreen({ lesson: 'lesson', affirmation: 'affirmation', selfRating: 'self-rating', board: 'situations', feared: 'feared', tryOne: 'situations' }[step.type]);
     }
+    if (step.type === 'exercise') setStartSeed(day * 7 + index * 3 + new Date().getDate());
     setRun({ day, index, left: step.times || 1 });
   }
   function goBack() {

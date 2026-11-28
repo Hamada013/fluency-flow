@@ -8,6 +8,17 @@ Published at https://hamada013.github.io/fluency-flow/ from this repository. The
 
 Open `index.html` through an HTTPS website or a localhost HTTP server. The shipped app needs no package download, remote fonts, or third-party service. Run the PWA release builder after editing shipped files.
 
+## Two modes (2026-11-29)
+
+- **صغار** (`kids.html`, `assets/kids/`): young children who cannot read. 16 sessions of 30 minutes (1 and 16 assess:
+  the therapist's 0–9 severity and ten picture phrases), smooth-speech games (balloon breathing, turtle talk with the
+  microphone, easy-start slide, picture talk), Lidcombe-style parent praise and the parents' daily 0–9 rating. Linked to
+  the clinic like the other apps (child accounts, 013 lock, intervention plan, reports page, parents' sign-in, footer).
+  Goals: `assets/kids/intervention-goals.js`. Children are stored in `fluency-children-v1`.
+- **كبار** (`index.html`): the original app for older children and adults. The first visit asks for the mode and
+  remembers it; the round «صغار» button switches back. Program steps now start at a different page each day, so
+  the same first word or sentence no longer repeats every day.
+
 ## Install and use offline
 
 - Open the app online. Exercises are saved for offline use automatically.

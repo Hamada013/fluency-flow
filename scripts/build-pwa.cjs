@@ -8,7 +8,10 @@ const shell = [
   'assets/ui.js', 'assets/press.js', 'assets/goals.js', 'assets/therapist-ui.js', 'assets/touch.js', 'assets/program.js', 'assets/program-ui.js', 'assets/progress.js', 'assets/progress-ui.js', 'assets/practice.js', 'assets/pictures.js', 'assets/recording.js', 'assets/dialog.js', 'assets/pwa.js',
   'assets/index-B-ZKx10f.css', 'assets/responsive.css', 'assets/icons/logo.webp',
   'assets/icons/icon-192.png', 'assets/icons/icon-512.png',
-  'assets/icons/icon-maskable-512.png', 'assets/icons/apple-touch-icon.png'
+  'assets/icons/icon-maskable-512.png', 'assets/icons/apple-touch-icon.png',
+  // Young children's mode (kids.html, 2026-11-29): every file in assets/kids and the shared fonts/PDF library.
+  'kids.html', ...fs.readdirSync(path.join(root, 'assets/kids')).sort().map(f => 'assets/kids/' + f),
+  ...fs.readdirSync(path.join(root, 'assets/vendor')).filter(f => /\.(css|js|woff2)$/.test(f)).sort().map(f => 'assets/vendor/' + f)
 ];
 const integrity = Object.fromEntries(shell.map(file => [file, 'sha256-' + crypto.createHash('sha256').update(fs.readFileSync(path.join(root, file))).digest('base64')]));
 const version = crypto.createHash('sha256').update(JSON.stringify(integrity)).update(fs.readFileSync(path.join(root, 'sw.js'))).digest('hex').slice(0, 16);

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3d7a6a">
+<title>كلام وطلاقة · صغار</title>
+<meta name="description" content="كلام وطلاقة للصغار: ألعاب الكلام الناعم وتقييم الأهل اليومي، ١٦ جلسة.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/vendor/cairo.css">
+<link rel="stylesheet" href="assets/kids/flow-ui.css">
+<link rel="stylesheet" href="assets/kids/parent-gate.css">
+<link rel="stylesheet" href="assets/kids/intervention.css">
+<link rel="stylesheet" href="assets/kids/kids.css">
+<link rel="stylesheet" href="assets/kids/suite-footer.css">
+<script defer src="assets/kids/parent-gate.js"></script>
+<script defer src="assets/kids/accounts.js"></script>
+<script defer src="assets/kids/progress.js"></script>
+<script defer src="assets/kids/art.js"></script>
+<script defer src="assets/kids/intervention-goals.js"></script>
+<script defer src="assets/kids/intervention.js"></script>
+<script defer src="assets/kids/speech-sync.js" data-app="fluency"></script>
+<script defer src="assets/kids/speech-entry.js" data-app="fluency"></script>
+<script defer src="assets/kids/app.js"></script>
+<script defer src="assets/kids/suite-footer.js" data-home-go="#ff-home" data-tabs='[{"label":"التنفس","icon":"wind","go":"#ff-breath"},{"label":"تقييم اليوم","icon":"star","go":"#ff-rate"},{"label":"الطفل","icon":"child","go":"#ff-accounts","parent":false}]' data-tools='[data-open-plan],#ff-report,[data-speech-sync]'></script>
+<script type="module" src="assets/pwa.js"></script>
+</head>
+<body>
+<header class="ff-head">
+  <img src="assets/icons/icon-192.png" alt="" class="ff-head-logo">
+  <b class="ff-head-title">كلام وطلاقة</b>
+  <span id="ff-head-child" class="ff-head-child"></span>
+  <span class="ff-head-tools">
+    <button type="button" id="ff-home" aria-label="الرئيسية" hidden></button>
+    <button type="button" id="ff-breath" aria-label="التنفس" hidden></button>
+    <button type="button" id="ff-rate" aria-label="تقييم اليوم" hidden></button>
+    <button type="button" id="ff-accounts" aria-label="حسابات الأطفال" hidden></button>
+    <button type="button" id="ff-report" class="ff-icon" aria-label="تقرير الطفل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 20V10M10 20V4M15 20v-7M20 20v-4"/></svg></button>
+    <button type="button" class="ff-icon" data-open-plan hidden aria-haspopup="dialog" aria-label="خطة التدخل" title="خطة التدخل"></button>
+    <button type="button" class="ff-icon" data-therapist aria-pressed="false" aria-haspopup="dialog" aria-label="وضع المعالج" title="وضع المعالج"></button>
+  </span>
+</header>
+<main id="ff-main" tabindex="-1"></main>
+<p id="ff-toast" class="ff-toast" role="status" hidden></p>
+<dialog id="ff-child-dialog" class="suite-account-dialog" aria-labelledby="ff-child-title"><div class="account-head"><h2 id="ff-child-title">حسابات الأطفال</h2><div class="account-head-tools"><button type="button" data-close aria-label="إغلاق" title="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div></div><form class="account-add"><label for="ff-child-name">فتح أو إضافة طفل</label><div class="account-add-row"><input id="ff-child-name" name="name" autocomplete="off" maxlength="60" required dir="auto" placeholder="اسم الطفل"><button type="submit">دخول / إضافة</button></div></form><div id="ff-saved-children"></div></dialog>
+</body>
+</html>
