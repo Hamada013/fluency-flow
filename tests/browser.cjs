@@ -66,7 +66,7 @@ async function layout(page, label) {
       strayContact: (() => {
         const copy = document.body.cloneNode(true);
         copy.querySelectorAll('.ff-contact').forEach(el => el.remove());
-        return document.querySelectorAll('footer').length + (/SPEECH AND LANGUAGE|Ahmad Ghanem|Latakia|slp\.ahmadghanem/i.test(copy.textContent) ? 1 : 0);
+        return document.querySelectorAll('footer').length + (/SPEECH AND LANGUAGE|Ahmad ?Ghanem|Latakia|slp\.ahmadghanem/i.test(copy.textContent) ? 1 : 0);
       })(),
       lowContrast: contrastProblems()
     };
@@ -129,10 +129,11 @@ async function run(type, name) {
       await click(page, 'Information');
       await page.getByRole('dialog').waitFor();
       await layout(page, `${name} ${width} About`);
-      assert.equal(await page.getByRole('dialog').getByRole('link', { name: 'slp.ahmadghanem@gmail.com', exact: true }).count(), 1);
-      // The home information button shows these four lines and nothing else.
-      assert.deepEqual((await page.getByRole('dialog').innerText()).split('\n').map(line => line.trim()).filter(Boolean), ['SPEECH AND LANGUAGE PATHOLOGY', 'Ahmad Ghanem', 'Latakia - Syria', 'slp.ahmadghanem@gmail.com', 'WhatsApp: +963988451245']);
-      assert.equal(await page.getByRole('dialog').getByRole('link', { name: 'WhatsApp: +963988451245', exact: true }).getAttribute('href'), 'https://wa.me/963988451245');
+      // The home information button shows the slim therapist strip: name, WhatsApp and website icons, no email.
+      assert.equal(await page.getByRole('dialog').getByRole('link', { name: 'slp.ahmadghanem@gmail.com', exact: true }).count(), 0);
+      assert.deepEqual((await page.getByRole('dialog').innerText()).split('\n').map(line => line.trim()).filter(Boolean), ['SLP. AhmadGhanem', 'Speech-language therapist']);
+      assert.equal(await page.getByRole('dialog').getByRole('link', { name: 'ahmadghanem-slp.pages.dev', exact: true }).getAttribute('href'), 'https://ahmadghanem-slp.pages.dev');
+      assert.equal(await page.getByRole('dialog').getByRole('link', { name: 'WhatsApp +963 988 451 245', exact: true }).getAttribute('href'), 'https://wa.me/963988451245');
       assert.equal(await page.locator('main').evaluate(el => el.inert), true);
       await page.keyboard.press('Escape');
       assert.equal(await page.getByRole('dialog').count(), 0);
