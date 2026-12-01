@@ -1,0 +1,167 @@
+<title>كلام وطلاقة · الصغار</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+/* Layout: four phone screens in a row (stack on phones), each with short notes; fluency-flow pastel palette */
+:root{
+  --bg:#f4f6fb; --card:#ffffff; --ink:#243446; --muted:#64748b; --line:#e2e8f0;
+  --mint:#cdeee0; --mauve:#e4d4f0; --pink:#fbe1e8; --vanilla:#fdf1c9; --ice:#d9ecfa;
+  --deep:#3d7a6a; --good:#2e9e5b; --bad:#d4534b; --sun:#e9a92b;
+  --font:"Tajawal","Geeza Pro","Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141b24; --card:#1d2733; --ink:#e7edf4; --muted:#9fb0c2; --line:#2e3b4a;
+  --mint:#24443a; --mauve:#3a3048; --pink:#4a2f38; --vanilla:#4a4128; --ice:#24384a;
+  --deep:#7fc8b3; --good:#4cc07c; --bad:#ec7a72; --sun:#f2c063; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141b24; --card:#1d2733; --ink:#e7edf4; --muted:#9fb0c2; --line:#2e3b4a;
+  --mint:#24443a; --mauve:#3a3048; --pink:#4a2f38; --vanilla:#4a4128; --ice:#24384a;
+  --deep:#7fc8b3; --good:#4cc07c; --bad:#ec7a72; --sun:#f2c063; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px}
+.wrap{max-width:1320px;margin:0 auto;display:grid;gap:24px}
+h1{font-size:2rem;margin:0;font-weight:800}
+header p{margin:4px 0 0;color:var(--muted)}
+.screens{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
+.col{display:grid;gap:10px;align-content:start;min-width:0}
+.label{font-weight:800;color:var(--deep)}
+.phone{background:var(--card);border:1px solid var(--line);border-radius:28px;min-height:600px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 6px 24px rgba(30,40,60,.08)}
+.in{flex:1;display:flex;flex-direction:column;gap:14px;padding:18px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top b{font-size:1.15rem}
+.pill{font-size:.85rem;border-radius:999px;padding:4px 12px;background:var(--ice)}
+.foot{display:flex;justify-content:space-around;border-top:1px solid var(--line);padding:8px 4px}
+.foot span{display:grid;justify-items:center;font-size:.78rem;font-weight:700;color:var(--muted)}
+.foot svg{width:22px;height:22px}
+.foot .on{color:var(--deep)}
+/* map: winding path */
+.path{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.st{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.05rem;border:2px solid var(--line);color:var(--muted)}
+.st.d{background:var(--mint);border-color:var(--deep);color:var(--deep)}
+.st.n{background:var(--vanilla);border:3px solid var(--sun);color:var(--ink);animation:bob 2s ease-in-out infinite}
+.st.t{border-style:dashed;border-color:var(--deep);color:var(--deep)}
+.path .st:nth-child(8n+5),.path .st:nth-child(8n+6),.path .st:nth-child(8n+7),.path .st:nth-child(8n+8){transform:translateX(0)}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.go{margin-top:auto;border:0;border-radius:20px;background:var(--deep);color:var(--card);font:800 1.25rem var(--font);min-height:60px}
+.parts{display:flex;gap:4px}.parts i{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.parts i.d{background:var(--deep)}.parts i.c{background:var(--sun)}
+/* turtle game */
+.scene{flex:1;border-radius:22px;background:linear-gradient(var(--ice),var(--mint));position:relative;overflow:hidden;min-height:250px}
+.road{position:absolute;left:16px;right:16px;bottom:56px;height:10px;border-radius:5px;background:var(--card);opacity:.8}
+.road i{position:absolute;inset-block:0;right:0;width:55%;border-radius:5px;background:var(--deep)}
+.flag{position:absolute;left:14px;bottom:66px;width:34px}
+.turtle{position:absolute;bottom:62px;right:46%;width:110px;animation:walk 3s ease-in-out infinite alternate}
+@keyframes walk{from{transform:translateX(30px)}to{transform:translateX(-10px)}}
+.pic{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:96px;height:96px;background:var(--card);border-radius:22px;display:grid;place-items:center}
+.mic{display:flex;align-items:center;gap:10px;justify-content:center;color:var(--deep);font-weight:700}
+.mic .lv{display:flex;gap:3px;align-items:flex-end;height:26px}.mic .lv i{width:5px;border-radius:3px;background:var(--deep)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;min-height:64px;font:800 1.05rem var(--font);display:grid;justify-items:center}
+.two .y{border-color:var(--good)}.two .x{border-color:var(--sun)}
+/* rating */
+.q{font-size:1.15rem;font-weight:800;text-align:center;margin:0}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.scale span{aspect-ratio:1;border-radius:16px;display:grid;place-items:center;font-weight:800;font-size:1.2rem;border:2px solid var(--line)}
+.scale span.sel{background:var(--deep);border-color:var(--deep);color:var(--card)}
+.ends{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)}
+.praise{display:grid;gap:8px}
+.praise div{border-radius:16px;background:var(--pink);padding:10px 14px;font-weight:700}
+/* report */
+.chart{border:1px solid var(--line);border-radius:18px;padding:10px}
+.chart svg{width:100%;height:auto;display:block}
+.chart text{fill:var(--muted);font-size:10px;font-family:var(--font)}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:.95rem}
+.tag{font-size:.8rem;font-weight:700;padding:1px 10px;border-radius:999px}
+.g{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.r{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.note{color:var(--muted);font-size:.95rem;margin:0;padding-inline-start:18px}
+@media (prefers-reduced-motion:reduce){.st.n,.turtle{animation:none}}
+</style>
+
+<div class="wrap" dir="rtl" lang="ar">
+<header>
+  <h1>كلام وطلاقة · وضع الصغار</h1>
+  <p>نموذج أولي للشكل فقط: ١٦ جلسة × ٣٠ دقيقة، بلا قراءة. البيانات أمثلة.</p>
+</header>
+
+<div class="screens">
+ <!-- 1 map -->
+ <div class="col">
+  <div class="label">١ · خريطة الجلسات</div>
+  <div class="phone"><div class="in">
+   <div class="top"><b>طريق السلحفاة</b><span class="pill">الجلسة ٦ من ١٦</span></div>
+   <div class="path">
+    <div class="st d">١</div><div class="st d">٢</div><div class="st d">٣</div><div class="st d">٤</div>
+    <div class="st d">٥</div><div class="st n">٦</div><div class="st">٧</div><div class="st">٨</div>
+    <div class="st">٩</div><div class="st">١٠</div><div class="st">١١</div><div class="st">١٢</div>
+    <div class="st">١٣</div><div class="st">١٤</div><div class="st">١٥</div><div class="st t">١٦</div>
+   </div>
+   <div class="parts" aria-label="أجزاء الجلسة"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <button class="go">ابدأ الجلسة ٦</button>
+  </div>
+  <nav class="foot"><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11 12 4l9 7M5.5 9.5V20h13V9.5"/></svg>الرئيسية</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6zM9 4v14M15 6v14"/></svg>الجلسات</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9h11a3 3 0 1 0-3-3M3 15h15a3 3 0 1 1-3 3M3 12h7"/></svg>التنفس</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M8.8 14.5c1.8 1.8 4.6 1.8 6.4 0"/></svg>الطفل</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>المعالج</span></nav>
+  </div>
+  <ul class="note"><li>١ تقييم · ٢–١٥ تدريب · ١٦ إعادة تقييم.</li><li>المعالج (013) يكرر أو يقفز أو ينهي مبكراً.</li></ul>
+ </div>
+
+ <!-- 2 turtle game -->
+ <div class="col">
+  <div class="label">٢ · لعبة كلام السلحفاة</div>
+  <div class="phone"><div class="in">
+   <div class="top"><b>كلام السلحفاة</b><span class="pill">٨ د من ٣٠</span></div>
+   <div class="parts"><i class="d"></i><i class="c"></i><i></i><i></i><i></i><i></i><i></i></div>
+   <div class="scene">
+    <div class="pic"><svg viewBox="0 0 80 80" width="70"><circle cx="40" cy="44" r="26" fill="#e4574a"/><path d="M40 18c0-8 6-12 12-10-2 6-6 9-12 10z" fill="#3d9a5b"/><path d="M40 18v6" stroke="#6b4a2b" stroke-width="3"/></svg></div>
+    <svg class="flag" viewBox="0 0 34 50"><path d="M4 48V4" stroke="#6b4a2b" stroke-width="3"/><path d="M6 5h22l-6 7 6 7H6z" fill="#e9a92b"/></svg>
+    <div class="road"><i></i></div>
+    <svg class="turtle" viewBox="0 0 120 70" aria-label="سلحفاة تمشي"><ellipse cx="58" cy="40" rx="38" ry="24" fill="#3d9a5b"/><path d="M30 40h56M44 22l-6 36M72 22l6 36" stroke="#2c7546" stroke-width="3" fill="none"/><circle cx="102" cy="40" r="11" fill="#8bd08f"/><circle cx="106" cy="37" r="2.2" fill="#243446"/><ellipse cx="34" cy="62" rx="8" ry="5" fill="#8bd08f"/><ellipse cx="82" cy="62" rx="8" ry="5" fill="#8bd08f"/><path d="M20 42l-10 4" stroke="#8bd08f" stroke-width="5" stroke-linecap="round"/></svg>
+   </div>
+   <div class="mic" aria-label="الميكروفون يسمع الطفل"><div class="lv"><i style="height:30%"></i><i style="height:70%"></i><i style="height:100%"></i><i style="height:60%"></i><i style="height:40%"></i></div>تمشي السلحفاة وأنت تتكلم ببطء</div>
+   <div class="two"><button class="y"><span style="color:var(--good)">✓</span>سلس</button><button class="x"><span style="color:var(--sun)">↻</span>مرة ثانية</button></div>
+  </div></div>
+  <ul class="note"><li>صورة كبيرة وصوت يقول الكلمة، فلا حاجة للقراءة.</li><li>الميكروفون يحرّك السلحفاة، والكبار يضغطون «سلس».</li><li>صورة جديدة كل مرة، فلا تتكرر الكلمة الأولى.</li></ul>
+ </div>
+
+ <!-- 3 parent rating -->
+ <div class="col">
+  <div class="label">٣ · تقييم الأهل اليومي</div>
+  <div class="phone"><div class="in">
+   <div class="top"><b>كيف كان كلام سارة اليوم؟</b></div>
+   <p class="q">٠ = بلا تأتأة · ٩ = تأتأة شديدة جداً</p>
+   <div class="scale"><span>٠</span><span>١</span><span>٢</span><span class="sel">٣</span><span>٤</span><span>٥</span><span>٦</span><span>٧</span><span>٨</span><span>٩</span></div>
+   <div class="ends"><span>سهل</span><span>صعب</span></div>
+   <div class="praise">
+    <div>قل له: «كلامك كان ناعم!»</div>
+    <div>بعد كلام سلس: ابتسم وامدح</div>
+    <div>تدريب اليوم في البيت: ١٠ دقائق</div>
+   </div>
+   <button class="go">حفظ</button>
+  </div></div>
+  <ul class="note"><li>أسلوب ليدكمب: تقييم يومي من ٠ إلى ٩ ومديح للكلام السلس.</li><li>الأهل لا يرون الأهداف ولا الدرجات.</li></ul>
+ </div>
+
+ <!-- 4 report -->
+ <div class="col">
+  <div class="label">٤ · تقرير المعالج</div>
+  <div class="phone"><div class="in">
+   <div class="top"><b>سارة · الجلسة ١ إلى ٦</b></div>
+   <div class="chart">
+    <svg viewBox="0 0 280 150" role="img" aria-label="تقييم الأهل اليومي ينخفض من ٧ إلى ٣">
+     <g stroke="var(--line)"><line x1="26" y1="20" x2="270" y2="20"/><line x1="26" y1="60" x2="270" y2="60"/><line x1="26" y1="100" x2="270" y2="100"/><line x1="26" y1="130" x2="270" y2="130"/></g>
+     <text x="4" y="24">٩</text><text x="4" y="64">٦</text><text x="4" y="104">٣</text><text x="4" y="134">٠</text>
+     <path d="M30 37 L78 50 L126 50 L174 77 L222 90 L266 90 L266 130 L30 130Z" fill="var(--mint)" opacity=".7"/>
+     <polyline points="30,37 78,50 126,50 174,77 222,90 266,90" fill="none" stroke="var(--deep)" stroke-width="3" stroke-linejoin="round"/>
+     <circle cx="266" cy="90" r="5" fill="var(--deep)"/>
+     <text x="26" y="146">ج١</text><text x="120" y="146">ج٣</text><text x="252" y="146">ج٦</text>
+    </svg>
+   </div>
+   <div class="row">تقييم الأهل (٠–٩) <b>٧ ← ٣</b></div>
+   <div class="row">كلام السلحفاة <span class="tag g">٨٠٪ تحقق</span></div>
+   <div class="row">البداية السهلة <span class="tag r">٥٥٪ قيد العمل</span></div>
+   <div class="row">الكلام السلس في الصور <span class="tag r">٤٠٪ قيد العمل</span></div>
+   <div class="row">دقائق التدريب في البيت <b>٧٠ د</b></div>
+  </div></div>
+  <ul class="note"><li>الهدف: ٨٠٪ وتقييم أهل ١ أو أقل.</li><li>يُرسل تلقائياً إلى صفحة التقارير مع خطة التدخل.</li></ul>
+ </div>
+</div>
+</div>

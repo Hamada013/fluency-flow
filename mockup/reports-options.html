@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>خيارات صفحة التقارير والمشاركة</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f8;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;color:#1e2a33;padding:16px;line-height:1.5}
+h1{font-size:19px;margin:0 0 4px}h2{font-size:16px;margin:26px 0 8px;color:#6a4b93}
+.note{font-size:13px;color:#5b6670;margin:0 0 10px}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.opt{flex:1 1 340px;max-width:420px;background:#fff;border-radius:16px;padding:14px;box-shadow:0 1px 3px #0001}
+.tag{font-size:13px;font-weight:800;color:#6a4b93;margin:0 0 10px}
+.rec{font-size:11px;background:#e7f6ec;color:#17733d;border-radius:8px;padding:1px 7px;margin-inline-start:6px}
+.head{display:flex;align-items:center;gap:10px}
+.av{width:44px;height:44px;border-radius:50%;background:#fde7c8;display:grid;place-items:center;font-weight:800;color:#a2581a}
+.head b{font-size:17px}.head small{display:block;color:#6b7580;font-size:12px}
+.code{margin-inline-start:auto;font:700 13px ui-monospace,monospace;direction:ltr;background:#f1f4f7;padding:4px 8px;border-radius:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.chip{display:flex;align-items:center;gap:5px;height:34px;padding:0 10px;border-radius:17px;border:1px solid #e1e6ea;font-size:13px;font-weight:700;background:#fff}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.chip.on{background:color-mix(in srgb,var(--c) 12%,#fff);border-color:color-mix(in srgb,var(--c) 40%,#fff)}
+.add{border:1.5px dashed #b9c3cc;color:#46525c;background:#fafbfc}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.stat div{background:#f6f8fa;border-radius:12px;padding:8px;text-align:center}.stat b{display:block;font-size:18px}.stat small{color:#6b7580;font-size:11px}
+.bar{display:flex;align-items:center;gap:8px;font-size:13px;margin:6px 0}.bar span:first-child{width:80px}.bar .t{flex:1;height:8px;border-radius:4px;background:#edf0f3;overflow:hidden}.bar .t i{display:block;height:100%;background:var(--c)}
+.seg{display:flex;background:#f1f4f7;border-radius:12px;padding:3px;margin:10px 0}.seg span{flex:1;text-align:center;font-size:13px;padding:6px;border-radius:9px;font-weight:700;color:#5b6670}.seg .on{background:#fff;color:#1e2a33;box-shadow:0 1px 2px #0002}
+.sess{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #eef1f4;font-size:13px}.sess .who{font-size:11px;font-weight:800;border-radius:8px;padding:2px 7px}
+.th{background:#ede6f7;color:#5b3d8a}.pa{background:#e3f1fb;color:#1f5f8f}.sess span:last-child{margin-inline-start:auto;font-weight:800}
+.acc{border:1px solid #e8ecef;border-radius:12px;margin:6px 0;padding:10px 12px;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}.acc small{margin-inline-start:auto;color:#6b7580;font-weight:500}
+.sheet{border:1px solid #e1e6ea;border-radius:14px;padding:10px;margin-top:8px;background:#fcfcfd}.sheet p{margin:0 0 6px;font-size:13px;font-weight:800}
+.share{display:grid;gap:8px}.share .big{display:flex;align-items:center;gap:10px;border:1px solid #e1e6ea;border-radius:12px;padding:10px}
+.qr{width:92px;height:92px;background:repeating-conic-gradient(#1e2a33 0 25%,#fff 0 50%) 0 0/18px 18px;border:6px solid #fff;outline:1px solid #ddd;border-radius:6px}
+.btn{height:40px;border-radius:12px;border:0;background:#1f7a5a;color:#fff;font-weight:800;font-size:14px;padding:0 14px}
+.btn2{height:40px;border-radius:12px;border:1px solid #d6dde3;background:#fff;font-weight:800;font-size:14px;padding:0 14px}
+.url{font:12px ui-monospace,monospace;direction:ltr;background:#f1f4f7;border-radius:8px;padding:6px 8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.phone{border:8px solid #222;border-radius:26px;padding:12px;background:#fbfbfd;max-width:230px;margin:6px auto 0}
+.ph-apps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.ph-apps div{aspect-ratio:1;border-radius:14px;background:var(--c);opacity:.85}
+</style></head><body>
+<h1>صفحة التقارير ومشاركة التطبيقات مع الأهل: خيارات</h1>
+<p class="note">هذه رسوم توضيحية فقط بأرقام وهمية، ولم يتغيّر أي تطبيق بعد.</p>
+
+<h2>١) شكل تقرير الطفل (أنظف)</h2>
+<div class="row">
+<div class="opt"><p class="tag">أ: صفحة واحدة هادئة <span class="rec">أنصح به</span></p>
+<div class="head"><div class="av">س</div><div><b>سارة</b><small>آخر جلسة: أمس · 12 جلسة هذا الشهر</small></div><span class="code">482-157</span></div>
+<div class="chips"><span class="chip on" style="--c:#0284c7"><i></i>كلمة</span><span class="chip on" style="--c:#7c3aed"><i></i>جملة</span><span class="chip add">+ تطبيق</span></div>
+<div class="seg"><span class="on">الكل</span><span>المعالج</span><span>الأهل</span></div>
+<div class="stat"><div><b>12</b><small>جلسة</small></div><div><b>74%</b><small>متوسط الدقة</small></div><div><b>3:10</b><small>ساعات</small></div></div>
+<div class="bar" style="--c:#0284c7"><span>الفهم</span><span class="t"><i style="width:78%"></i></span><b>78%</b></div>
+<div class="bar" style="--c:#7c3aed"><span>التعبير</span><span class="t"><i style="width:61%"></i></span><b>61%</b></div>
+<div class="sess"><span class="who th">المعالج</span>كلمة · استمع واختر<span>80%</span></div>
+<div class="sess"><span class="who pa">الأهل</span>جملة · التكرار<span>65%</span></div>
+<p class="note" style="margin-top:8px">الإعدادات (المدة، المشاركة، الحذف) تنتقل إلى زر ⚙ واحد أعلى الصفحة.</p></div>
+
+<div class="opt"><p class="tag">ب: بطاقة لكل تطبيق</p>
+<div class="head"><div class="av">س</div><div><b>سارة</b><small>آخر جلسة: أمس</small></div><span class="code">482-157</span></div>
+<div class="acc" style="margin-top:12px"><span class="chip on" style="--c:#0284c7"><i></i>كلمة</span>78% · 8 جلسات<small>عرض ←</small></div>
+<div class="acc"><span class="chip on" style="--c:#7c3aed"><i></i>جملة</span>61% · 4 جلسات<small>عرض ←</small></div>
+<div class="acc add" style="justify-content:center">+ إضافة تطبيق لهذا الطفل</div>
+<p class="note" style="margin-top:8px">نظرة سريعة لكل تطبيق؛ اضغط البطاقة لترى التفاصيل والجلسات.</p></div>
+</div>
+
+<h2>٢) إضافة تطبيق لطفل من داخل تقريره</h2>
+<div class="row"><div class="opt"><p class="tag">زر «+ تطبيق» يفتح قائمة التطبيقات غير المضافة</p>
+<div class="sheet"><p>أضف تطبيقاً لسارة</p><div class="chips" style="margin:0">
+<span class="chip" style="--c:#059669"><i></i>مقطع</span><span class="chip" style="--c:#16a34a"><i></i>اتبع التعليمات</span><span class="chip" style="--c:#e11d48"><i></i>تدريب النطق</span><span class="chip" style="--c:#3d7a6a"><i></i>كلام وطلاقة</span><span class="chip" style="--c:#2f7d8c"><i></i>قبل الكلمة</span></div></div>
+<p class="note" style="margin-top:8px">نقرة واحدة تضيفه، ويظهر عند الأهل في المرة القادمة التي يفتحون فيها التطبيق، بنفس الاسم والرقم.</p></div></div>
+
+<h2>٣) مشاركة التطبيقات مع الأهل</h2>
+<div class="row">
+<div class="opt"><p class="tag">أ: الاسم والرقم (كما هو الآن)</p>
+<div class="share"><div class="big"><b>سارة</b><span class="code">482-157</span></div><button class="btn2">نسخ الرسالة</button></div>
+<p class="note" style="margin-top:8px">الأهل يكتبون الاسم والرقم في كل تطبيق مرة واحدة. أخطاء الكتابة واردة.</p></div>
+
+<div class="opt"><p class="tag">ب: رابط شخصي واحد + رمز QR <span class="rec">أنصح به</span></p>
+<div class="share"><div class="big"><div class="qr"></div><div style="flex:1;min-width:0"><div class="url">hamada013.github.io/apps/#k=482157-sara</div><div style="display:flex;gap:6px;margin-top:8px"><button class="btn">واتساب</button><button class="btn2">نسخ</button></div></div></div></div>
+<div class="phone"><b style="font-size:13px">تطبيقات سارة</b><div class="ph-apps"><div style="--c:#0284c7"></div><div style="--c:#7c3aed"></div></div></div>
+<p class="note" style="margin-top:8px">الرابط يفتح صفحة «تطبيقاتي» وفيها تطبيقات الطفل فقط، وكل تطبيق يفتح مباشرة على حسابه دون كتابة. يبقى الاسم والرقم احتياطاً.</p></div>
+</div>
+</body></html>
