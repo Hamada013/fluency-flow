@@ -101,7 +101,7 @@
         const blocks = build(n, atHome), started = Date.now(), results = []; let k = 0; seed = n * 11 + Date.now() % 7;
         const finish = early => {
             stopMic(); const minutes = Math.max(1, Math.round((Date.now() - started) / 6e4));
-            if (atHome || !scoring()) P.logHome({ minutes, from: n }); else P.saveSession({ n, date: new Date().toISOString(), minutes, blocks: results, early: !!early });
+            if (atHome || !scoring()) P.logHome({ minutes, from: n }); else P.saveSession({ n, date: new Date().toISOString(), minutes, blocks: results, early: !!early, by: parent() ? 'parents' : 'therapist' });
             celebrate(atHome || !scoring() ? 'أحسنت! انتهى التدريب' : `انتهت الجلسة ${ar(n)}`, home);
         };
         const step = () => {
@@ -216,6 +216,10 @@
             <h3>تقييم الأهل (٠–٩)</h3><div class="ff-chart">${chart}</div><p class="ff-key"><span class="p">الأهل</span><span class="c">الجلسة</span></p>
             <h3>الألعاب (نسبة الكلام السلس)</h3>${rows}<p class="ff-rule">الهدف: ٨٠٪ وتقييم الأهل ١ أو أقل لمدة أسبوع.</p><button type="button" class="ff-go" data-plan>خطة التدخل</button>`;
         d.querySelector('[data-close]').onclick = () => d.close(); d.querySelector('[data-plan]').onclick = () => { d.close(); window.InterventionPlan?.open(); };
+        // 2026-12-01: goals achieved, day-by-day chart and day log with who ran each session (report-extras.js).
+        if (window.ReportExtras) { const sessions = Object.values(ff.sessions || {}).filter(x => x?.date && !x.skipped).map(x => ({ date: x.date, source: 'session', kind: 'assessment', by: x.by, records: (x.blocks || []).flatMap(b => (b.trials || []).map((t, i) => ({ key: b.skill + i, domain: 'skills', correct: Number(t) || 0, total: 2 }))) }));
+            const box = document.createElement('div'); box.className = 'rx-wrap'; box.append(...window.ReportExtras.sections({ sessions, names: { session: 'جلسة' }, unit: ['محاولة', 'محاولات'], goals: scoring() ? window.InterventionGoals : null, progress: scoring() ? window.InterventionGoals?.APP?.progress?.() : null, domains: { skills: { label: 'الكلام السلس', color: '#0ea5e9' } } }));
+            d.querySelector('.ff-rule').before(box); }
         d.addEventListener('close', () => d.remove()); document.body.append(d); d.showModal();
     }
     function celebrate(text, then) { main.innerHTML = `<section class="ff-stage"><div class="ff-card ff-bye">${ART.TURTLE}<h2>${esc(text)}</h2></div><div class="ff-nav"><button type="button" class="ff-go" data-next>متابعة</button></div></section>`; sound.yes(); main.querySelector('[data-next]').onclick = then; }
