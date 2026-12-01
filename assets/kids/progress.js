@@ -34,6 +34,8 @@
         saveSession: session => mine(ff => { ff.sessions ||= {}; ff.sessions[session.n] = clone(session); }),
         clearSession: n => mine(ff => { delete ff.sessions?.[n]; }),
         rate: (value, by) => mine(ff => { (ff.ratings ||= []).push({ value, by, date: new Date().toISOString() }); }),
+        // 2026-12-01: the therapist's fluency check before sessions 6, 10 and 14 ({ value 0–9, date }).
+        saveCheck: (n, check) => mine(ff => { (ff.checks ||= {})[n] = clone(check); }),
         logHome: entry => mine(ff => { (ff.home ||= []).push({ ...entry, date: new Date().toISOString() }); }),
         intervention: () => clone(active()?.ff?.intervention || null),
         saveIntervention: plan => mine(ff => { ff.intervention = clone(plan); }),

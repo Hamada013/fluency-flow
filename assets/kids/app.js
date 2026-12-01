@@ -22,9 +22,12 @@
     };
     const ORDER = ['B', 'T', 'O', 'P'];
     // The 30-minute session; the focus game gets more turns in its weeks (2–5 turtle, 6–9 easy start, 10–13 pictures).
+    // 2026-12-01 (suite model): before sessions 6, 10 and 14 the therapist gives the 0–9 fluency rating; above 3, the
+    // last block's focus game comes back in this session as «نعيد» (extra turns), before the new focus.
+    const CHECK_AT = [6, 10, 14], blockFocus = n => n <= 5 ? 'T' : n <= 9 ? 'O' : n <= 13 ? 'P' : null;
     function build(n, short) {
-        const focus = n <= 5 ? 'T' : n <= 9 ? 'O' : n <= 13 ? 'P' : null, turns = s => s === focus ? 8 : 5;
-        const b = (kind, skill, trials, label) => ({ kind, skill, trials, label: label || (skill ? SKILL[skill].title : '') });
+        const focus = blockFocus(n), again = CHECK_AT.includes(n) && P.ff().checks?.[n]?.value > 3 ? blockFocus(n - 1) : null, turns = s => s === again ? 10 : s === focus ? 8 : 5;
+        const b = (kind, skill, trials, label) => ({ kind, skill, trials, label: label || (skill ? (skill === again ? 'نعيد · ' : '') + SKILL[skill].title : '') });
         if (short) return [b('game', 'B', 2), b('game', 'T', 4), b('game', 'P', 4), b('rate', null, 0, 'تقييم اليوم'), b('bye', null, 0, 'أحسنت')];
         return [b('game', 'B', 3), b('game', 'T', turns('T')), b('game', 'O', turns('O')), b('break', null, 0, 'استراحة لعب'), b('game', 'P', turns('P')), b('praise', null, 0, 'مديح الأهل'), b('bye', null, 0, 'أحسنت')];
     }
@@ -67,7 +70,7 @@
     }
     const contact = () => `<p class="ff-contact"><a href="mailto:slp.ahmadghanem@gmail.com" dir="ltr">slp.ahmadghanem@gmail.com</a></p>`;
     const avatar = child => { const a = window.SuiteAccounts?.avatarFor?.(child); return a ? `<span class="ff-avatar">${a.outerHTML}</span>` : ''; };
-    const open = n => isTest(n) ? assess(n) : run(n, false);
+    const open = n => isTest(n) ? assess(n) : CHECK_AT.includes(n) && scoring() && !P.ff().checks?.[n] ? rateScreen(value => { P.saveCheck(n, { value, date: new Date().toISOString() }); run(n, false); }, 'clinic') : run(n, false);
 
     // ---- Assessment (1 and 16): the therapist's 0–9 severity, then ten picture phrases scored smooth or not ----
     function assess(n) {
