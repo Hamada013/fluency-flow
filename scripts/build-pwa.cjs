@@ -6,7 +6,7 @@ const root = path.resolve(__dirname, '..');
 const shell = [
   'index.html', 'manifest.webmanifest', 'assets/app.js', 'assets/vendor.js',
   'assets/ui.js', 'assets/press.js', 'assets/goals.js', 'assets/older-goals.js', 'assets/older-link.js', 'assets/therapist-ui.js', 'assets/touch.js', 'assets/program.js', 'assets/program-ui.js', 'assets/progress.js', 'assets/progress-ui.js', 'assets/practice.js', 'assets/pictures.js', 'assets/recording.js', 'assets/dialog.js', 'assets/pwa.js',
-  'assets/index-B-ZKx10f.css', 'assets/responsive.css', 'assets/icons/logo.webp',
+  'assets/index-B-ZKx10f.css', 'assets/responsive.css', 'assets/suite-motion.css', 'assets/suite-motion.js', 'assets/icons/logo.webp',
   'assets/icons/icon-192.png', 'assets/icons/icon-512.png',
   'assets/icons/icon-maskable-512.png', 'assets/icons/apple-touch-icon.png',
   // Young children's mode (kids.html, 2026-11-29): every file in assets/kids and the shared fonts/PDF library.
