@@ -111,7 +111,7 @@ async function layout(page, label) {
 async function run(type, name) {
   const options = { headless: true };
   if (name === 'chromium' && fs.existsSync('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')) options.executablePath = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-  const browser = await type.launch(options);
+  const browser = require('./opened.cjs').opened(await type.launch(options));
   try {
     // A small iPhone, an iPhone, a sideways phone, an upright iPad, a sideways iPad and a big screen.
     for (const [width, height] of (process.env.FLUENCY_SMOKE ? [[390, 844]] : [[320, 568], [390, 844], [844, 390], [768, 1024], [1024, 768], [1366, 900]])) {

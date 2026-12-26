@@ -61,6 +61,7 @@ async function run(type, name) {
   const browser = name === 'webkit' ? await type.launch(options) : null;
   const context = browser ? await browser.newContext(contextOptions) : await type.launchPersistentContext(profile, { ...options, ...contextOptions });
   try {
+    await require('./opened.cjs').past(context);
     const page = await context.newPage(); page.setDefaultTimeout(10000);
     const errors = []; page.on('pageerror', error => errors.push(error.message));
     const base = `http://127.0.0.1:${port}` + encodeURI(prefix);

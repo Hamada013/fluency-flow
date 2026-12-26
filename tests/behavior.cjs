@@ -22,7 +22,7 @@ async function run(type, name) {
     if (fs.existsSync('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')) options.executablePath = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
     options.args = ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'];
   }
-  const browser = await type.launch(options);
+  const browser = require('./opened.cjs').opened(await type.launch(options));
   try {
     let context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
     let page = await context.newPage(); page.setDefaultTimeout(8000);

@@ -5,6 +5,9 @@
 // A lock to keep children out, not security: anyone can read this in the page's source.
 export const THERAPIST_PASSWORD = '013';
 
+// The same criterion as every app in the suite.
+export const ACHIEVED = 80;
+
 const FREE_SPEECH = ['conversation', 'situations'];
 const DAY_MS = 86400000;
 
@@ -72,7 +75,7 @@ export function goalProgress(goal, record, at = Infinity) {
   const rating = ratingAt(goal, record, at);
   const manual = rating !== null;
   const percent = manual ? rating : Math.min(100, Math.round(done / goal.target * 100));
-  const status = percent >= 100 ? 'achieved' : percent > 0 || done > 0 ? 'working' : 'notStarted';
+  const status = percent >= ACHIEVED ? 'achieved' : percent > 0 || done > 0 ? 'working' : 'notStarted';
   return { done, target: goal.target, percent, status, manual };
 }
 export function overallPercent(record, at = Infinity) {

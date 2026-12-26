@@ -59,12 +59,12 @@
                 ? `<button class="ff-go" id="ff-rate-today">${today ? `تقييم اليوم: ${ar(today.value)}` : 'تقييم كلام اليوم (٠–٩)'}</button><button class="ff-go alt" id="ff-home-practice">تدريب البيت</button>`
                 : `<button class="ff-go" id="ff-start">${finished ? 'عرض التقرير' : now === 1 ? 'ابدأ التقييم' : now === TOTAL ? 'ابدأ إعادة التقييم' : `ابدأ الجلسة ${ar(now)}`}</button>
                    <div class="ff-tools"><button type="button" data-act="repeat">تكرار آخر جلسة</button><button type="button" data-act="skip">الجلسة التالية</button></div>`}
-            <a class="ff-older" href="index.html?mode=older">وضع الكبار: كلمات وجمل وقصص</a>
+            <a class="ff-older" data-family-hide href="index.html?mode=older">وضع الكبار: كلمات وجمل وقصص</a>
         </section>${contact()}`;
         $('#ff-start') && ($('#ff-start').onclick = () => finished ? report() : open(now));
         $('#ff-rate-today') && ($('#ff-rate-today').onclick = () => rateScreen(home));
         $('#ff-home-practice') && ($('#ff-home-practice').onclick = () => run(Math.max(2, Math.min(TOTAL - 1, now - 1)), true));
-        main.querySelectorAll('[data-session]').forEach(b => b.onclick = () => scoring() ? open(Number(b.dataset.session)) : toast('اختيار الجلسات للمعالج فقط.'));
+        main.querySelectorAll('[data-session]').forEach(b => b.onclick = () => scoring() ? open(Number(b.dataset.session)) : toast(parent() ? 'تُفتح الجلسات بالترتيب، واحدة بعد الأخرى.' : 'اختيار الجلسات للمعالج فقط.'));
         main.querySelector('[data-act=repeat]')?.addEventListener('click', () => open(Math.max(1, now - 1)));
         main.querySelector('[data-act=skip]')?.addEventListener('click', () => { if (now < TOTAL) { P.saveSession({ n: now, date: new Date().toISOString(), skipped: true, blocks: [], minutes: 0 }); home(); } });
     }

@@ -95,7 +95,8 @@ const load = file => import(`data:text/javascript;base64,${fs.readFileSync(path.
   let scores = withScore({}, 'slower', 30, now - 3 * day);
   scores = withScore(scores, 'slower', 80, now - day);
   const rated = buildRecord(entries, { ...extra, goalScores: scores }, [now - day]);
-  assert.deepEqual(goalProgress(goal('slower'), rated), { done: 10, target: 20, percent: 80, status: 'working', manual: true });
+  assert.deepEqual(goalProgress(goal('slower'), rated), { done: 10, target: 20, percent: 80, status: 'achieved', manual: true }, '80% achieves a goal, as in every app');
+  assert.equal(goalProgress(goal('slower'), buildRecord(entries, { ...extra, goalScores: withScore({}, 'slower', 60, now - day) }, [])).status, 'working');
   const ratedBars = achievementOverTime('slower', rated, now).bars.map(bar => bar.percent);
   assert.deepEqual(ratedBars.slice(-4), [30, 30, 80, 80]);
   assert.equal(goalProgress(goal('slower'), rated, now - 5 * day).manual, false, 'Before the first rating, the count applies');

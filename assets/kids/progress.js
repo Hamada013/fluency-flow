@@ -37,6 +37,8 @@
         // 2026-12-01: the therapist's fluency check before sessions 6, 10 and 14 ({ value 0–9, date }).
         saveCheck: (n, check) => mine(ff => { (ff.checks ||= {})[n] = clone(check); }),
         logHome: entry => mine(ff => { (ff.home ||= []).push({ ...entry, date: new Date().toISOString() }); }),
+        // The teens' and adults' version keeps its summary here (assets/older-link.js).
+        saveOlder: (id, older) => write(data => { const c = find(data, id); if (c) { c.ff ||= { sessions: {}, home: [], ratings: [] }; c.ff.older = clone(older); } }),
         intervention: () => clone(active()?.ff?.intervention || null),
         saveIntervention: plan => mine(ff => { ff.intervention = clone(plan); }),
         reportChild: () => active()

@@ -7,7 +7,7 @@ assert.equal(banks.length,2);
 const server=http.createServer((req,res)=>{const file=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(!file.startsWith(root+path.sep)){res.writeHead(403).end();return;}fs.readFile(file,(error,data)=>{if(error){res.writeHead(404).end();return;}res.setHeader('Content-Type',({'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.svg':'image/svg+xml','.webmanifest':'application/manifest+json'})[path.extname(file)]||'application/octet-stream');res.end(data);});});
 const click=(page,name)=>page.getByRole('button',{name,exact:true}).click();
 async function run(engine,name){
- const browser=await engine.launch(name==='chromium'?{channel:'chrome'}:{});
+ const browser=require('./opened.cjs').opened(await engine.launch(name==='chromium'?{channel:'chrome'}:{}));
  try{
   const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'}),page=await context.newPage(),errors=[];
   page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(8000);

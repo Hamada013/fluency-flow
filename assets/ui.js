@@ -19,6 +19,8 @@ import { AdultGate, PathIcon, PeopleDialog, PersonIcon, ProgressScreen, RatingPr
 
 const h = Y.createElement;
 const store = createStore(() => localStorage);
+// A family's device (assets/kids/suite-child.js) shows nothing of the therapist and has one person only.
+const family = () => Boolean(window.SuiteChild?.family);
 installPressAnimation();
 const LOGO = './assets/icons/logo.webp';
 const FLUENCY = ['slower-rate-practice', 'easy-onset-practice', 'light-contact-practice'];
@@ -544,8 +546,8 @@ export function App({ translations }) {
     { title: t.tabTools, items: [menuItem(t.program_board, ToolsIcon, 'situations'), menuItem(t.program_feared, ToolsIcon, 'feared'), menuItem(t.program_affirmation, ToolsIcon, 'affirmation'), menuItem(t.program_selfRating, ToolsIcon, 'self-rating')] },
     { title: t.menuMore, items: [
       { label: t.myPractice, icon: PathIcon, go: menuGo(() => setGate('progress')) },
-      { label: t.people, icon: PersonIcon, go: menuGo(() => setGate('people')) },
-      { label: t.tabTherapist, icon: TherapistIcon, go: menuGo(() => setTherapist('lock')) },
+      ...(family() ? [] : [{ label: t.people, icon: PersonIcon, go: menuGo(() => setGate('people')) },
+        { label: t.tabTherapist, icon: TherapistIcon, go: menuGo(() => setTherapist('lock')) }]),
       { label: t.info, icon: xa, go: menuGo(() => setShowAbout(true)) },
       { label: isArabic ? 'English' : 'العربية', icon: nS, go: menuGo(toggleLanguage) }
     ] }
@@ -562,7 +564,7 @@ export function App({ translations }) {
           : h('img', { src: LOGO, width: 40, height: 40, alt: '' }),
         h('h1', { tabIndex: -1 }, screenTitle)),
       h('div', { className: 'ff-header-actions' },
-        h(IconButton, { label: t.profile, icon: PersonIcon, onClick: event => { event.currentTarget.focus(); setGate('people'); } }),
+        !family() && h(IconButton, { label: t.profile, icon: PersonIcon, onClick: event => { event.currentTarget.focus(); setGate('people'); } }),
         (isPractice || screen === 'home') && h(IconButton, { label: t.info, icon: xa, onClick: event => { event.currentTarget.focus(); isPractice ? setShowInfo(true) : setShowAbout(true); } }),
         h('button', {
           type: 'button', className: 'ff-language', onClick: toggleLanguage, lang: isArabic ? 'en' : 'ar',
@@ -726,6 +728,6 @@ export function App({ translations }) {
     ['home', 'plan', 'tools'].includes(screen) && h('nav', { className: 'ff-tabbar', 'aria-label': t.dailyTraining }, [['home', t.tabToday, SunIcon], ['plan', t.tabTraining, FlagIcon], ['tools', t.tabTools, ToolsIcon]].map(([target, label, Glyph]) => h('button', {
       key: target, type: 'button', 'aria-current': screen === target ? 'page' : undefined, onClick: () => setScreen(target)
     }, h(Glyph), h('span', null, label))),
-      h('button', { key: 'therapist', type: 'button', onClick: event => { event.currentTarget.focus(); setTherapist('lock'); } }, h(TherapistIcon), h('span', null, t.tabTherapist))),
+      !family() && h('button', { key: 'therapist', type: 'button', onClick: event => { event.currentTarget.focus(); setTherapist('lock'); } }, h(TherapistIcon), h('span', null, t.tabTherapist))),
     dayDone !== null && h(DayDoneDialog, { t, lang, day: dayDone, onClose: () => setDayDone(null) }));
 }

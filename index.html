@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <script src="assets/kids/suite-child.js"></script>
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="كلام وطلاقة" />
@@ -17,31 +18,35 @@
     <link rel="stylesheet" href="./assets/responsive.css" />
     <link rel="modulepreload" href="./assets/vendor.js" />
     <link rel="modulepreload" href="./assets/ui.js" />
-    <!-- Mode (2026-11-29): «صغار» (young children, pictures, no reading) opens kids.html; «كبار» stays here. Remembered on the device. -->
+    <!-- «صغار» (young children, pictures, no reading) is kids.html; «كبار» (teens and adults) stays here. The age on the clinic
+         board decides (assets/kids/version.js); without a child the therapist chooses once, remembered on the device. -->
+    <script src="assets/kids/version.js"></script>
     <script>
-      (function () {
-        var q = new URLSearchParams(location.search).get('mode'), saved = null;
-        try { if (q === 'older' || q === 'kids') localStorage.setItem('ff-mode', q); saved = localStorage.getItem('ff-mode'); } catch (e) {}
-        if (saved === 'kids') { location.replace('kids.html'); return; }
-        addEventListener('DOMContentLoaded', function () {
-          var link = document.createElement('a'); link.href = 'kids.html?mode=kids'; link.className = 'ff-kids-link'; link.textContent = 'صغار';
-          link.setAttribute('aria-label', 'وضع الصغار: ألعاب بالصور'); link.onclick = function () { try { localStorage.setItem('ff-mode', 'kids'); } catch (e) {} };
-          document.body.append(link);
-          // Automated checks (tests/*.cjs) open the older mode directly.
-          if (saved || navigator.webdriver) return;
-          var box = document.createElement('div'); box.className = 'ff-mode'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'اختر الوضع');
-          box.innerHTML = '<div class="ff-mode-card"><img src="assets/icons/icon-192.png" alt=""><h1>كلام وطلاقة</h1><button type="button" data-m="kids"><b>صغار</b><span>ألعاب بالصور، بدون قراءة</span></button><button type="button" data-m="older"><b>كبار</b><span>كلمات وجمل وقصص وتقنيات</span></button></div>';
-          box.querySelectorAll('button').forEach(function (b) { b.onclick = function () { try { localStorage.setItem('ff-mode', b.dataset.m); } catch (e) {} if (b.dataset.m === 'kids') location.href = 'kids.html'; else box.remove(); }; });
-          document.body.append(box);
-        });
-      })();
+      addEventListener('DOMContentLoaded', function () {
+        if (FF_VERSION.fixed) return; // a family has one version only
+        var link = document.createElement('a'); link.href = 'kids.html?mode=kids'; link.className = 'ff-kids-link'; link.textContent = 'صغار';
+        link.setAttribute('aria-label', 'وضع الصغار: ألعاب بالصور'); document.body.append(link);
+        // Automated checks (tests/*.cjs) open the older mode directly.
+        if (FF_VERSION.chosen || navigator.webdriver) return;
+        var box = document.createElement('div'); box.className = 'ff-mode'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'اختر الوضع');
+        box.innerHTML = '<div class="ff-mode-card"><img src="assets/icons/icon-192.png" alt=""><h1>كلام وطلاقة</h1><button type="button" data-m="kids"><b>صغار</b><span>ألعاب بالصور، بدون قراءة</span></button><button type="button" data-m="older"><b>كبار</b><span>كلمات وجمل وقصص وتقنيات</span></button></div>';
+        box.querySelectorAll('button').forEach(function (b) { b.onclick = function () { try { localStorage.setItem('ff-mode', b.dataset.m); } catch (e) {} if (b.dataset.m === 'kids') location.href = 'kids.html'; else box.remove(); }; });
+        document.body.append(box);
+      });
     </script>
+    <!-- The clinic: the start screen, the account and the sync, shared with every app. -->
+    <script defer src="assets/kids/progress.js"></script>
+    <script defer src="assets/older-goals.js"></script>
+    <script defer src="assets/kids/speech-sync.js" data-app="fluency"></script>
+    <script defer src="assets/kids/speech-entry.js" data-app="fluency"></script>
+    <script type="module" src="./assets/older-link.js"></script>
     <style>
       .ff-mode{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:16px;background:#f6f4fbf2}
       .ff-mode-card{width:min(420px,100%);display:grid;gap:12px;text-align:center;font-family:inherit}
       .ff-mode-card img{width:96px;height:96px;margin:0 auto;border-radius:26px}.ff-mode-card h1{margin:0}
       .ff-mode-card button{display:grid;gap:2px;min-height:88px;border:2px solid #cdeee0;border-radius:24px;background:#fff;font:inherit;cursor:pointer;color:#243446}
       .ff-mode-card b{font-size:26px}.ff-mode-card span{color:#5d6b78}
+      body:has([data-screen]:not([data-screen="home"])) .ff-kids-link{display:none}
       .ff-kids-link{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(92px + env(safe-area-inset-bottom,0px));box-shadow:0 6px 16px #24344633;z-index:50;min-width:56px;min-height:44px;display:grid;place-items:center;padding:0 14px;border-radius:22px;background:#3d7a6a;color:#fff;font-weight:800;text-decoration:none}
     </style>
   </head>
