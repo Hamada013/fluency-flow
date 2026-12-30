@@ -96,7 +96,7 @@ function ContactDialog({ label, closeLabel, onClose }) {
     h('div', { className: 'ff-dialog-card ff-contact-card' },
       h('div', { className: 'ff-contact-close' }, h(IconButton, { label: closeLabel, icon: pd, onClick: onClose })),
       h('address', { className: 'ff-contact', dir: 'rtl' },
-        h('p', { dir: 'ltr', lang: 'en' }, 'SLP. AhmadGhanem', h('small', null, 'Speech-language therapist')),
+        h('p', null, 'اختصاصي الكلام واللغة', h('br'), 'أحمد غانم'),
         h('a', { href: 'https://wa.me/963988451245', target: '_blank', rel: 'noopener noreferrer', 'aria-label': 'WhatsApp +963 988 451 245', title: 'WhatsApp' }, h('svg', { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true }, h('path', { d: 'M4 20l1.3-3.9A8 8 0 1 1 8 19z' }), h('path', { d: 'M9.2 9.3c.3 2 1.6 3.4 3.6 4.1l1.1-1.1 1.8.8-.4 1.6c-3.4.2-6.6-3-6.4-6.4l1.6-.4.8 1.8z' }))),
         h('a', { href: 'https://ahmadghanem-slp.pages.dev', target: '_blank', rel: 'noopener noreferrer', 'aria-label': 'ahmadghanem-slp.pages.dev', title: 'Website' }, h('svg', { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true }, h('circle', { cx: 12, cy: 12, r: 8.5 }), h('path', { d: 'M3.5 12h17M12 3.5c2.4 2.4 3.5 5.3 3.5 8.5s-1.1 6.1-3.5 8.5M12 3.5C9.6 5.9 8.5 8.8 8.5 12s1.1 6.1 3.5 8.5' }))))));
 }

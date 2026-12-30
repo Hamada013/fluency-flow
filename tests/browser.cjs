@@ -131,7 +131,7 @@ async function run(type, name) {
       await layout(page, `${name} ${width} About`);
       // The home information button shows the slim therapist strip: name, WhatsApp and website icons, no email.
       assert.equal(await page.getByRole('dialog').getByRole('link', { name: 'slp.ahmadghanem@gmail.com', exact: true }).count(), 0);
-      assert.deepEqual((await page.getByRole('dialog').innerText()).split('\n').map(line => line.trim()).filter(Boolean), ['SLP. AhmadGhanem', 'Speech-language therapist']);
+      assert.deepEqual((await page.getByRole('dialog').innerText()).split('\n').map(line => line.trim()).filter(Boolean), ['SLP. Ahmad Ghanem', 'Speech-language therapist']);
       assert.equal(await page.getByRole('dialog').getByRole('link', { name: 'ahmadghanem-slp.pages.dev', exact: true }).getAttribute('href'), 'https://ahmadghanem-slp.pages.dev');
       assert.equal(await page.getByRole('dialog').getByRole('link', { name: 'WhatsApp +963 988 451 245', exact: true }).getAttribute('href'), 'https://wa.me/963988451245');
       assert.equal(await page.locator('main').evaluate(el => el.inert), true);
