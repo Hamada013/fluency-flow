@@ -14,7 +14,7 @@ Syrian, male voice) and English. Live at https://hamada013.github.io/fluency-flo
 - **Who is using it is decided by the link that opened the device**, never by a lock on the screen (`assets/suite-child.js`):
   the owner and a specialist get the follow-up (level, plan, progress, report with PDF, messages); a family gets practice, daily
   ratings, practice days, stars and messages, and never sees goals, percentages, the level number, ratings by the therapist or reports.
-- **Messages** go both ways between the family and their own therapist. What a specialist and a family write never goes to the owner.
+- **Messages** go both ways between the family and the owner only. Specialists have no messages with families (decided 2027-01-02).
 - **Saved data** (`assets/store.js`, described at its top): `fluency-children-v1`, in `child.ff.app`. Older data in `child.ff` is only read.
 - **Goals**: one plan for both languages, `child.ff.intervention`. Marks after each turn: easy 2, with help 1, stuttered 0. Achieved at 80% on
   three days. `assets/intervention-goals.js` also runs alone on the clinic board, the parents' board and the specialists' portal.

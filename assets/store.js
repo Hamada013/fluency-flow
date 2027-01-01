@@ -9,7 +9,7 @@
  *   - the family's phone reads them from the clinic's own page of the child: children/{id}.fluency, written by the owner only;
  *   - what was practised on other devices is read from children/{id}/records and only added for reading (Store.all).
  * Messages are the ones of the parents' board: { id, at, mood, text } under family-notes-v1, sent as records/family_{device}.
- * A specialist's messages with a family stay between them: nothing here sends them to the owner. */
+ * They go between a family and the owner only: a specialist has no families in the apps, so no messages and no inbox. */
 ((root) => {
     'use strict';
     const KEY = 'fluency-children-v1', APP = 'fluency', LEVELS = ['kids', 'school', 'adult'], PARTS = {}, NOTES = 'family-notes-v1', HEARTS = 'family-hearts-v1';
@@ -61,7 +61,7 @@
     let home = []; const all = () => { const out = copy(app); for (const x of home) join(out, x); return out; };
 
     // ---- The clinic ----
-    let page = null, notes = json('fluency-inbox-v1', {})[owner] || [], others = false; const clinicId = () => role() === 'parents' ? json('speech-entry-v1', null)?.child?.id : json('speech-sync-map-v1', {})[APP]?.[owner], changed = () => root.Store.onchange?.();
+    let page = null, notes = json('fluency-inbox-v1', {})[owner] || []; const clinicId = () => role() === 'parents' ? json('speech-entry-v1', null)?.child?.id : json('speech-sync-map-v1', {})[APP]?.[owner], changed = () => root.Store.onchange?.();
     async function connect() { const S = root.SpeechSync, id = clinicId(); if (!S?.state?.() || !id || !owner) return null; const { store, a, db } = await S.load(); return a.currentUser ? { store, db, id, user: a.currentUser } : null; }
     /** Called with the clinic's list, at the start and every minute (speech-sync.js gives it to SpeechEntry.refresh). */
     function clinic(list) { const mine = list?.find(c => c.id === clinicId()); if (!mine) return; page = mine; if (adopt(mine.fluency)) { save(); changed(); } else if (role() === 'mine' && ((app.at || '') > (mine.fluency?.at || '') || (app.sent?.at || '') > (mine.fluency?.note?.at || ''))) send(); }
@@ -71,7 +71,6 @@
     async function pull() {
         if (role() === 'parents') return; let c; try { c = await connect(); if (!c) return;
             const docs = (await c.store.getDocs(c.store.collection(c.db, 'children', c.id, 'records'))).docs.map(d => d.data()), parsed = d => { try { return JSON.parse(d.data); } catch { return null; } }, before = JSON.stringify([home, notes, app.at]), list = [];
-            others = docs.some(d => d.app === 'family');
             notes = docs.filter(d => d.app === 'family').flatMap(d => parsed(d)?.notes || []).filter(n => n?.at); const box = json('fluency-inbox-v1', {}); box[owner] = notes.slice(-60); put('fluency-inbox-v1', box);
             for (const d of docs.filter(d => d.app === APP)) { const x = parsed(d)?.ff; if (!x?.app) continue; if (d.role === 'parents') { list.push(x.app); continue; }
                 join(app, x.app); if ((x.app.at || '') > (app.at || '')) { adopt({ ...x.app }); if (x.intervention) ff.intervention = x.intervention; if (x.app.note != null) app.note = x.app.note; } if ((x.app.sent?.at || '') > (app.sent?.at || '')) app.sent = x.app.sent; }
@@ -102,7 +101,7 @@
     const select = id => { const d = read(); if (!d.children.some(c => c.id === id)) return false; d.active = id; return put(KEY, d); };
     root.FFProgress = { STORAGE: KEY, children, active, select, signIn, intervention: () => copy(active()?.ff?.intervention || null), saveIntervention: plan => { ff.intervention = copy(plan); return save(); } };
     root.SoundProgress = root.FFProgress; // the name under which the shared accounts.js (the same copy in every app) finds the open account
-    root.Store = { role, ff, app, save, part, seen, level, tune, all, about, active, children, select, notes: mine, readAt, write, markRead, sendHome, fromTherapist, family: () => others || !!page?.until, looking, pull, post, join, onchange: null };
+    root.Store = { role, ff, app, save, part, seen, level, tune, all, about, active, children, select, notes: mine, readAt, write, markRead, sendHome, fromTherapist, looking, pull, post, join, onchange: null };
     addEventListener('storage', e => { if (e.key === KEY && e.newValue) try { if (JSON.parse(e.newValue).active !== owner) location.reload(); } catch { /* not ours */ } });
     document.addEventListener('DOMContentLoaded', () => {
         const E = root.SpeechEntry, old = E?.refresh; if (E) E.refresh = list => { old?.(list); clinic(list); pull(); post(); };
