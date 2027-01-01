@@ -22,12 +22,11 @@
     // ---- The open account, kept in memory and written after every change ----
     const owner = active()?.id || null, ff = copy(active()?.ff) || {}, app = ff.app ||= { v: 1 };
     app.borrow ||= {};
-    let soon = 0;
     function save() {
         if (!owner) return false; // nobody is open: one can look around, nothing is kept
         const d = read(), child = d.children.find(c => c.id === owner); if (!child) return false;
         for (const k of LEVELS) { const t = app[k]?.talks; if (t?.length > 4000) t.splice(0, t.length - 4000); } // the clinic takes up to a million letters a child
-        child.ff = ff; clearTimeout(soon); soon = setTimeout(() => root.SpeechSync?.run?.(), 6000); return put(KEY, d); // the clinic gets it a few seconds after the last change
+        child.ff = ff; return put(KEY, d); // speech-sync.js sends it when the practice ends
     }
     /** One level's own saved state. Missing fields are filled from `empty`; the same object stays for the whole visit. */
     function part(k, empty) { PARTS[k] = empty; const s = app[k] ||= {}; for (const f in empty) if (!(f in s)) s[f] = copy(empty[f]); return s; }
