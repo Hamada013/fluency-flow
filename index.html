@@ -1,68 +1,17 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <script src="assets/kids/suite-child.js"></script>
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="كلام وطلاقة" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <link rel="manifest" href="./manifest.webmanifest" />
-    <link rel="icon" href="./assets/icons/logo.webp" type="image/webp" />
-    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
-    <meta name="theme-color" content="#efdbfb" />
-    <meta name="description" content="كلام وطلاقة (Fluency Flow) — guided fluency, stuttering modification and breathing practice in Arabic and English." />
-    <title>كلام وطلاقة</title>
-    <link rel="stylesheet" href="./assets/index-B-ZKx10f.css" />
-    <link rel="stylesheet" href="./assets/responsive.css" />
-    <link rel="modulepreload" href="./assets/vendor.js" />
-    <link rel="modulepreload" href="./assets/ui.js" />
-    <!-- «صغار» (young children, pictures, no reading) is kids.html; «كبار» (teens and adults) stays here. The age on the clinic
-         board decides (assets/kids/version.js); without a child the therapist chooses once, remembered on the device. -->
-    <script src="assets/kids/version.js"></script>
-    <script>
-      addEventListener('DOMContentLoaded', function () {
-        if (FF_VERSION.fixed) return; // a family has one version only
-        var link = document.createElement('a'); link.href = 'kids.html?mode=kids'; link.className = 'ff-kids-link'; link.textContent = 'صغار';
-        link.setAttribute('aria-label', 'وضع الصغار: ألعاب بالصور'); document.body.append(link);
-        // Automated checks (tests/*.cjs) open the older mode directly.
-        if (FF_VERSION.chosen || navigator.webdriver) return;
-        var box = document.createElement('div'); box.className = 'ff-mode'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'اختر الوضع');
-        box.innerHTML = '<div class="ff-mode-card"><img src="assets/icons/icon-192.png" alt=""><h1>كلام وطلاقة</h1><button type="button" data-m="kids"><b>صغار</b><span>ألعاب بالصور، بدون قراءة</span></button><button type="button" data-m="older"><b>كبار</b><span>كلمات وجمل وقصص وتقنيات</span></button></div>';
-        box.querySelectorAll('button').forEach(function (b) { b.onclick = function () { try { localStorage.setItem('ff-mode', b.dataset.m); } catch (e) {} if (b.dataset.m === 'kids') location.href = 'kids.html'; else box.remove(); }; });
-        document.body.append(box);
-      });
-    </script>
-    <!-- The clinic: the start screen, the account and the sync, shared with every app. -->
-    <script defer src="assets/kids/progress.js"></script>
-    <script defer src="assets/older-goals.js"></script>
-    <script defer src="assets/kids/speech-sync.js" data-app="fluency"></script>
-    <script defer src="assets/kids/speech-entry.js" data-app="fluency"></script>
-    <script type="module" src="./assets/older-link.js"></script>
-    <style>
-      .ff-mode{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:16px;background:#f6f4fbf2}
-      .ff-mode-card{width:min(420px,100%);display:grid;gap:12px;text-align:center;font-family:inherit}
-      .ff-mode-card img{width:96px;height:96px;margin:0 auto;border-radius:26px}.ff-mode-card h1{margin:0}
-      .ff-mode-card button{display:grid;gap:2px;min-height:88px;border:2px solid #cdeee0;border-radius:24px;background:#fff;font:inherit;cursor:pointer;color:#243446}
-      .ff-mode-card b{font-size:26px}.ff-mode-card span{color:#5d6b78}
-      body:has([data-screen]:not([data-screen="home"])) .ff-kids-link{display:none}
-      .ff-kids-link{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(92px + env(safe-area-inset-bottom,0px));box-shadow:0 6px 16px #24344633;z-index:50;min-width:56px;min-height:44px;display:grid;place-items:center;padding:0 14px;border-radius:22px;background:#3d7a6a;color:#fff;font-weight:800;text-decoration:none}
-    </style>
-  <link rel="stylesheet" href="assets/suite-motion.css"><script defer src="assets/suite-motion.js"></script>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="assets/lang.js"></script><script src="assets/suite-child.js"></script>
+<title>كلام وطلاقة</title><meta name="description" content="تدريب على الكلام السهل والتعامل مع التأتأة: ثلاثة مستويات، قصص وأفلام قصيرة وألعاب ومواقف حقيقية، بالعربية والإنجليزية"><meta name="theme-color" content="#fcfbf9"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="كلام وطلاقة"><meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="assets/icons/icon-192.png"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/accounts.css"><link rel="stylesheet" href="assets/app.css"><link rel="stylesheet" href="assets/kids.css"><link rel="stylesheet" href="assets/school.css"><link rel="stylesheet" href="assets/adult.css"><link rel="stylesheet" href="assets/clinic.css"><link rel="stylesheet" href="assets/suite-motion.css">
+<script defer src="assets/store.js"></script><script defer src="assets/accounts.js" data-app="fluency"></script><script defer src="assets/intervention-goals.js"></script>
+<script defer src="assets/speech-sync.js" data-app="fluency"></script><script defer src="assets/speech-entry.js" data-app="fluency"></script>
+<script defer src="assets/charts.js"></script><script defer src="assets/lines.js"></script><script defer src="assets/voice.js"></script><script defer src="assets/icons.js"></script><script defer src="assets/films.js"></script>
+<script defer src="assets/kids.js"></script><script defer src="assets/school.js"></script><script defer src="assets/school-app.js"></script><script defer src="assets/adult.js"></script><script defer src="assets/adult-app.js"></script><script defer src="assets/kids-app.js"></script><script defer src="assets/clinic.js"></script><script defer src="assets/library.js"></script>
+<script defer src="assets/suite-motion.js"></script><script defer src="assets/app.js"></script>
+<script defer src="assets/update-note.js" data-manual data-home="body[data-view=home]"></script><script defer src="assets/pwa.js"></script>
 </head>
-  <body>
-    <div id="root">
-      <div class="ff-fallback" role="status">
-        <h1>كلام وطلاقة</h1>
-        <p>جارٍ التحميل… · Loading…</p>
-      </div>
-    </div>
-    <noscript><p class="ff-fallback">يرجى تفعيل JavaScript لاستخدام التطبيق. Please enable JavaScript to use this app.</p></noscript>
-    <script type="module">
-      import('./assets/app.js').catch(() => {
-        document.querySelector('#root').innerHTML = '<div class="ff-fallback"><h1>كلام وطلاقة</h1><p>تعذر تحميل التطبيق. أعد تحميل الصفحة للمحاولة مجدداً.</p><p lang="en" dir="ltr">The app could not load. Reload the page to try again.</p><a href="./index.html">إعادة التحميل · Reload</a></div>';
-      });
-    </script>
-  </body>
+<body data-view="home"><div id="app"></div><div id="toast" role="status"></div></body>
 </html>
