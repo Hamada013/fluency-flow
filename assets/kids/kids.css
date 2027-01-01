@@ -6,7 +6,7 @@ body{background:var(--bg);color:var(--ink);font-family:Cairo,"Geeza Pro",system-
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 .ff-head{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) 8px max(14px,env(safe-area-inset-left,0px));background:var(--card);border-bottom:1px solid var(--line)}
-.ff-head-logo{width:40px;height:40px;border-radius:12px}
+.ff-head-logo{width:40px;height:40px}
 .ff-head-title{font-size:19px;font-weight:800}
 .ff-head-child{margin-inline-start:auto;display:flex;align-items:center;gap:6px;font-weight:700;color:var(--muted)}
 .ff-avatar{display:inline-grid;place-items:center;width:40px;height:40px;flex:none;overflow:hidden;border-radius:50%}.ff-avatar>*{width:100%!important;height:100%!important;min-width:0!important}.ff-avatar svg{width:100%;height:100%}
@@ -19,7 +19,7 @@ main{max-width:720px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-rig
 .ff-go{display:block;width:100%;min-height:62px;border:0;border-radius:20px;background:var(--teal);color:#fff;font-size:21px;font-weight:800;box-shadow:0 6px 0 #2a5a4d}
 .ff-go:active{transform:translateY(3px);box-shadow:0 3px 0 #2a5a4d}
 .ff-hero{text-align:center;padding:40px 0 10px;display:grid;gap:10px;justify-items:center}
-.ff-logo{width:120px;height:120px;border-radius:30px;box-shadow:0 10px 30px #1f2d3a22}
+.ff-logo{width:120px;height:120px}
 .ff-hero h1{margin:6px 0 0;font-size:34px}.ff-hero p{margin:0;color:var(--muted)}
 .ff-hero .ff-go{max-width:360px;margin-top:12px}
 .ff-home{display:grid;gap:14px}
@@ -166,7 +166,7 @@ main{max-width:720px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-rig
 .ff-scale-note{margin:0;text-align:center;color:var(--muted)}
 .ff-praise{display:grid;gap:8px;margin-top:8px}.ff-praise p{margin:0;background:#fbe1e8;border-radius:16px;padding:10px 14px;color:var(--ink)!important;text-align:start}
 .ff-head{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) 8px max(14px,env(safe-area-inset-left,0px));background:var(--card);border-bottom:1px solid var(--line)}
-.ff-head-logo{width:40px;height:40px;border-radius:12px}.ff-head-title{font-size:19px;font-weight:800}
+.ff-head-logo{width:40px;height:40px}.ff-head-title{font-size:19px;font-weight:800}
 .ff-head-child{margin-inline-start:auto;display:flex;align-items:center;gap:6px;font-weight:700;color:var(--muted)}
 html:not(.suite-therapist-on) #ff-report{display:none}
 .ff-report{width:min(560px,calc(100vw - 24px));max-height:88dvh;border:0;border-radius:26px;padding:18px;background:var(--card);color:var(--ink)}
