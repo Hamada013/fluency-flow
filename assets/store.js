@@ -72,7 +72,7 @@
             const docs = (await c.store.getDocs(c.store.collection(c.db, 'children', c.id, 'records'))).docs.map(d => d.data()), parsed = d => { try { return JSON.parse(d.data); } catch { return null; } }, before = JSON.stringify([home, notes, app.at]), list = [];
             notes = docs.filter(d => d.app === 'family').flatMap(d => parsed(d)?.notes || []).filter(n => n?.at); const box = json('fluency-inbox-v1', {}); box[owner] = notes.slice(-60); put('fluency-inbox-v1', box);
             for (const d of docs.filter(d => d.app === APP)) { const x = parsed(d)?.ff; if (!x?.app) continue; if (d.role === 'parents') { list.push(x.app); continue; }
-                join(app, x.app); if ((x.app.at || '') > (app.at || '')) { adopt({ ...x.app }); if (x.intervention) ff.intervention = x.intervention; if (x.app.note != null) app.note = x.app.note; } if ((x.app.sent?.at || '') > (app.sent?.at || '')) app.sent = x.app.sent; }
+                join(app, x.app); if (x.app.at && x.app.at >= (app.at || '')) { /* the same time: the clinic's page came first, without plan and note */ adopt({ ...x.app }); if (x.intervention) ff.intervention = x.intervention; if (x.app.note != null) app.note = x.app.note; } if ((x.app.sent?.at || '') > (app.sent?.at || '')) app.sent = x.app.sent; }
             for (const k in PARTS) part(k, PARTS[k]); home = list; if (JSON.stringify([home, notes, app.at]) !== before) { save(); changed(); }
         } catch { /* no connection: what is on this device is shown */ }
     }
